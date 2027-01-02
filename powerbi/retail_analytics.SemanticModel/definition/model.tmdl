@@ -1,6 +1,7 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-GB
 	valueFilterBehavior: independent
 	dataAccessOptions
@@ -11,7 +12,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["AGG_SALES_DAILY","DIM_DATE","DIM_MARKET","DIM_PRODUCT","FACT_SALES","SECURITY_USER_REGION","fact_delivery_daily","_Measures"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","CalcGroup"]
 
 ref table AGG_SALES_DAILY
 ref table DIM_DATE
@@ -21,6 +22,8 @@ ref table FACT_SALES
 ref table SECURITY_USER_REGION
 ref table fact_delivery_daily
 ref table _Measures
+ref table 'Time View'
+ref table Metric
 
 ref cultureInfo en-US
 

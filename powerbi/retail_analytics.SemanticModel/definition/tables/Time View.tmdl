@@ -1,0 +1,65 @@
+table 'Time View'
+	lineageTag: e7f9fddf-21b6-49f0-a961-e2f02c900606
+
+	calculationGroup
+
+		calculationItem Current = SELECTEDMEASURE ()
+
+		calculationItem YTD =
+				
+				IF (
+				    NOT ISBLANK ( SELECTEDMEASURE () ),
+				    CALCULATE ( SELECTEDMEASURE (), DATESYTD ( DIM_DATE[DATE_DAY] ) )
+				)
+
+		calculationItem 'Last Year' =
+				
+				CALCULATE (
+				    SELECTEDMEASURE (),
+				    SAMEPERIODLASTYEAR (
+				        CALCULATETABLE (
+				            VALUES ( DIM_DATE[DATE_DAY] ),
+				            DIM_DATE[HAS_SALES] = TRUE ()
+				        )
+				    )
+				)
+
+		calculationItem 'YoY %' =
+				
+				VAR CurrentValue = SELECTEDMEASURE ()
+				VAR LastYearValue =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        SAMEPERIODLASTYEAR (
+				            CALCULATETABLE (
+				                VALUES ( DIM_DATE[DATE_DAY] ),
+				                DIM_DATE[HAS_SALES] = TRUE ()
+				            )
+				        )
+				    )
+				RETURN
+				    DIVIDE ( CurrentValue - LastYearValue, LastYearValue )
+
+			formatStringDefinition = "0.00%"
+
+	column View
+		dataType: string
+		lineageTag: 0f9b4e8f-4bf6-4cfd-80a6-b2fcf6453681
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: c07ca979-3e83-4e6c-a125-0c93cfec27bf
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time View' = calculationGroup
+		mode: import
+

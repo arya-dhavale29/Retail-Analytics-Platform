@@ -1,0 +1,49 @@
+table Metric
+	lineageTag: 53bcc43a-4603-400e-8f49-f16a0a2e266b
+
+	column Metric
+		lineageTag: 749257d4-51fe-49c9-bd8a-a6a5c08c8c7e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Fields'
+		isHidden
+		lineageTag: 058687f3-4f2a-4609-96af-7cdee2655fbc
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7eebdbb3-b071-46cd-b7d1-08a450ed1d1a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metric = calculated
+		mode: import
+		source =
+				{
+				    ("Revenue", NAMEOF('_Measures'[Revenue]), 0),
+				    ("Margin", NAMEOF('_Measures'[Margin]), 1),
+				    ("Deliveries", NAMEOF('_Measures'[Deliveries]), 2)
+				}
+
+	annotation PBI_Id = fe5ce7a99e8544b29c7d24205d80ce69
+
