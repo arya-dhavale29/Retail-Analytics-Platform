@@ -1,0 +1,87 @@
+table _Measures
+	lineageTag: ab833561-a117-4d57-9539-1acd0fa9e14e
+
+	measure Revenue = SUM ( FACT_SALES[NET_AMOUNT] )
+		formatString: #,0.00
+		lineageTag: cf7d1624-f05e-4d3c-b008-4ea108f43da3
+
+	measure Cost = SUM ( FACT_SALES[COST_AMOUNT] )
+		formatString: #,0.00
+		lineageTag: 7b52df8e-9af0-4fb7-bd5d-8d36bd83819b
+
+	measure Margin = [Revenue] - [Cost]
+		formatString: #,0.00
+		lineageTag: 5a738eea-9172-45c8-8184-c1bf996cba5b
+
+	measure 'Margin %' = DIVIDE ( [Margin], [Revenue] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 74fa7495-13a2-4c15-860d-d15ce231ab82
+
+	measure 'Order Lines' = COUNTROWS ( FACT_SALES )
+		formatString: #,0
+		lineageTag: b1569f29-b7c4-4b94-a4af-cee848b8ed7d
+
+	measure Deliveries = SUM ( fact_delivery_daily[deliveries] )
+		formatString: #,0
+		lineageTag: 30417b55-81d1-4a92-803c-1b12a32c3105
+
+	measure 'Late %' = DIVIDE ( SUM ( fact_delivery_daily[late_deliveries] ), [Deliveries] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6e13f270-84f8-4dca-8f81-d7a4a2e65c34
+
+	measure 'Avg Delivery Days' = DIVIDE ( SUM ( fact_delivery_daily[total_days_taken] ), [Deliveries] )
+		formatString: 0.00
+		lineageTag: a727e4d7-6c92-4f64-be62-9d0786addee3
+
+	measure 'Revenue YTD' =
+			
+			IF (
+			    NOT ISBLANK ( [Revenue] ),
+			    CALCULATE ( [Revenue], DATESYTD ( DIM_DATE[DATE_DAY] ) )
+			)
+		formatString: #,0.00
+		lineageTag: da165355-dad9-45cd-b3c4-1ea0e8a21c8b
+
+	measure 'Revenue LY' =
+			
+			CALCULATE (
+			    [Revenue],
+			    SAMEPERIODLASTYEAR (
+			        CALCULATETABLE (
+			            VALUES ( DIM_DATE[DATE_DAY] ),
+			            DIM_DATE[HAS_SALES] = TRUE ()
+			        )
+			    )
+			)
+		formatString: #,0.00
+		lineageTag: 807b6b48-3dea-49e3-934a-a9bcfa4e3f9f
+
+	measure 'Revenue YoY' = [Revenue] - [Revenue LY]
+		formatString: #,0.00
+		lineageTag: d141eb5d-336e-4d51-bab5-322ac10e72ba
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue YoY], [Revenue LY] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 02e7f20d-b528-445a-ad01-766b3aa0b146
+
+	measure 'Nation Rank' =
+			
+			IF (
+			    ISINSCOPE ( DIM_MARKET[NATION_NAME] )
+			        && NOT ISBLANK ( [Revenue] ),
+			    RANKX ( ALLSELECTED ( DIM_MARKET[NATION_NAME] ), [Revenue], , DESC, DENSE )
+			)
+		formatString: 0
+		lineageTag: b41af7f1-1738-4501-8428-2c37e3502310
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
