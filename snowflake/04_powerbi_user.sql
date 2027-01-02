@@ -1,0 +1,20 @@
+USE ROLE ACCOUNTADMIN;
+
+CREATE USER IF NOT EXISTS powerbi_svc
+  TYPE = SERVICE
+  DEFAULT_ROLE = powerbi_reader
+  DEFAULT_WAREHOUSE = bi_wh
+  DEFAULT_NAMESPACE = 'RETAIL_DEV.GOLD'
+  COMMENT = 'Power BI read-only connection';
+
+GRANT ROLE powerbi_reader TO USER powerbi_svc;
+
+CREATE NETWORK POLICY IF NOT EXISTS powerbi_policy
+  ALLOWED_IP_LIST = ('0.0.0.0/0');
+
+ALTER USER powerbi_svc SET NETWORK_POLICY = powerbi_policy;
+
+ALTER USER powerbi_svc
+  ADD PROGRAMMATIC ACCESS TOKEN powerbi_token
+  ROLE_RESTRICTION = 'POWERBI_READER'
+  DAYS_TO_EXPIRY = 30;
