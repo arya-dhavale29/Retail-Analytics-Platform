@@ -74,6 +74,74 @@ table _Measures
 		formatString: 0
 		lineageTag: b41af7f1-1738-4501-8428-2c37e3502310
 
+	measure Headline =
+			
+			VAR TopNation =
+			    TOPN ( 1, VALUES ( DIM_MARKET[NATION_NAME] ), [Revenue], DESC )
+			VAR TopName = MAXX ( TopNation, DIM_MARKET[NATION_NAME] )
+			VAR TopValue = MAXX ( TopNation, [Revenue] )
+			RETURN
+			    IF (
+			        ISBLANK ( [Revenue] ),
+			        "No sales for this selection",
+			        TopName & " leads with "
+			            & FORMAT ( TopValue / 1000000000, "#,0.0" )
+			            & "bn in sales, and "
+			            & FORMAT ( [Late %], "0.0%" )
+			            & " of deliveries arrived late"
+			    )
+		lineageTag: 9d512f53-1d37-4308-a0ca-a50ca5a45632
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue vs Avg %' =
+			
+			VAR NationAvg =
+			    AVERAGEX ( ALLSELECTED ( DIM_MARKET[NATION_NAME] ), [Revenue] )
+			RETURN
+			    IF (
+			        ISINSCOPE ( DIM_MARKET[NATION_NAME] ) && NOT ISBLANK ( [Revenue] ),
+			        DIVIDE ( [Revenue] - NationAvg, NationAvg )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ee0f3d5-2471-42e3-9ee9-6914e5ddcb9b
+
+	measure 'On Time %' = IF ( NOT ISBLANK ( [Late %] ), 1 - [Late %] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f3166d38-1f27-4340-81c7-00668f970257
+
+	measure 'Late vs Avg' =
+			
+			VAR AverageLate =
+			    CALCULATE ( [Late %], ALLSELECTED ( DIM_MARKET[NATION_NAME] ) )
+			RETURN
+			    IF (
+			        ISINSCOPE ( DIM_MARKET[NATION_NAME] ) && NOT ISBLANK ( [Late %] ),
+			        [Late %] - AverageLate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 117631ef-e653-437a-b4da-70400a1f14bc
+
+	measure 'Delivery Headline' =
+			
+			VAR WorstNation =
+			    TOPN ( 1, VALUES ( DIM_MARKET[NATION_NAME] ), [Late %], DESC )
+			VAR WorstName = MAXX ( WorstNation, DIM_MARKET[NATION_NAME] )
+			VAR WorstValue = MAXX ( WorstNation, [Late %] )
+			RETURN
+			    IF (
+			        ISBLANK ( [Deliveries] ),
+			        "No deliveries for this selection",
+			        WorstName & " has the highest late rate at "
+			            & FORMAT ( WorstValue, "0.00%" )
+			            & ", and deliveries take "
+			            & FORMAT ( [Avg Delivery Days], "0.00" )
+			            & " days on average"
+			    )
+		lineageTag: 75b9cf62-9a5e-4f3e-80ee-9ef60ac52d27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition _Measures = m
 		mode: import
 		source =

@@ -84,56 +84,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c76f79a4e500a927d04e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DIM_MARKET"
-              }
-            },
-            "Property": "NATION_NAME"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1fba8d6440502a0e5bc4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DIM_DATE"
-              }
-            },
-            "Property": "YEAR_NO"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e59cedd189023ec453c3",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "FACT_SALES"
-                  }
-                },
-                "Property": "NET_AMOUNT"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
