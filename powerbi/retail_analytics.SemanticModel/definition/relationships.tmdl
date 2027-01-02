@@ -1,0 +1,28 @@
+relationship f64e8c5e-3dcd-d628-54b2-17ee2778c662
+	fromColumn: FACT_SALES.MARKET_KEY
+	toColumn: DIM_MARKET.MARKET_KEY
+
+relationship 94117287-5800-29c0-3200-05b10a0e72e0
+	fromColumn: FACT_SALES.ORDER_DATE
+	toColumn: DIM_DATE.DATE_DAY
+
+relationship 439f5b26-cc4a-4e00-d784-0f9ea9146cb5
+	fromColumn: FACT_SALES.PRODUCT_KEY
+	toColumn: DIM_PRODUCT.PRODUCT_KEY
+
+relationship cd6e2f79-8966-49cd-f535-f46c0cbeb67d
+	fromColumn: AGG_SALES_DAILY.ORDER_DATE
+	toColumn: DIM_DATE.DATE_DAY
+
+relationship 282ac348-91d1-6d84-07e1-1f5c5242c362
+	fromColumn: AGG_SALES_DAILY.MARKET_KEY
+	toColumn: DIM_MARKET.MARKET_KEY
+
+relationship ce8be26b-2607-015c-2e12-99aee33b5fdf
+	fromColumn: fact_delivery_daily.order_date
+	toColumn: DIM_DATE.DATE_DAY
+
+relationship e2a4ed02-1882-331c-95a6-85042c657a6d
+	fromColumn: fact_delivery_daily.market_key
+	toColumn: DIM_MARKET.MARKET_KEY
+

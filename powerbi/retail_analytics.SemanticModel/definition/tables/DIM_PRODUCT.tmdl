@@ -1,0 +1,112 @@
+table DIM_PRODUCT
+	lineageTag: 757a8e07-3ef7-48b3-9ede-a16c4e94a897
+
+	column PRODUCT_KEY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: acd0fede-a3ec-4176-a1ba-1597c9de68bd
+		summarizeBy: none
+		sourceColumn: PRODUCT_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCT_NAME
+		dataType: string
+		sourceProviderType: nvarchar(165)
+		lineageTag: d2d5238d-f05a-4032-994a-0716ef8dc929
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MANUFACTURER
+		dataType: string
+		sourceProviderType: nvarchar(25)
+		lineageTag: ec86c4f6-ce1a-4046-bb0d-e24d64b7517a
+		summarizeBy: none
+		sourceColumn: MANUFACTURER
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		sourceProviderType: nvarchar(10)
+		lineageTag: 3d213ffd-fa9b-49d2-b052-ee4996e99617
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_RANGE
+		dataType: string
+		sourceProviderType: nvarchar(75)
+		lineageTag: 1a301ccf-04e4-4f2b-bfa1-d765a1f6aa23
+		summarizeBy: none
+		sourceColumn: PRODUCT_RANGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINISH
+		dataType: string
+		sourceProviderType: nvarchar(75)
+		lineageTag: a9c72a87-cda1-4993-b5d4-ee56dda6b558
+		summarizeBy: none
+		sourceColumn: FINISH
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATERIAL
+		dataType: string
+		sourceProviderType: nvarchar(75)
+		lineageTag: 7829478b-9024-4dbf-9739-6857861c4075
+		summarizeBy: none
+		sourceColumn: MATERIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_NO
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 33f1b920-667c-4303-9fe2-c57c14420b62
+		summarizeBy: none
+		sourceColumn: SIZE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONTAINER
+		dataType: string
+		sourceProviderType: nvarchar(30)
+		lineageTag: b8fa2640-94ea-443d-95d5-1679628a1e23
+		summarizeBy: none
+		sourceColumn: CONTAINER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETAIL_PRICE
+		dataType: double
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 4f88aaf2-ccc6-4726-b339-4bbc4686da75
+		summarizeBy: none
+		sourceColumn: RETAIL_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DIM_PRODUCT = m
+		mode: dual
+		source =
+				let
+				    Source = Snowflake.Databases("mbapzcz-kw08220.snowflakecomputing.com","BI_WH",[Implementation="2.0"]),
+				    RETAIL_DEV_Database = Source{[Name="RETAIL_DEV",Kind="Database"]}[Data],
+				    GOLD_Schema = RETAIL_DEV_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_PRODUCT_Table = GOLD_Schema{[Name="DIM_PRODUCT",Kind="Table"]}[Data]
+				in
+				    DIM_PRODUCT_Table
+
+	annotation PBI_ResultType = Table
+

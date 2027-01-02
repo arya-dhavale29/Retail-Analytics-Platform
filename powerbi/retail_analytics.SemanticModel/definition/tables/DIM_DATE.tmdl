@@ -1,0 +1,139 @@
+table DIM_DATE
+	lineageTag: 7463558f-3382-4316-abe4-0a7da08d4f36
+	dataCategory: Time
+
+	column DATE_DAY
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: e93d2039-ccd6-43d8-b4ed-cd8d95c266dc
+		summarizeBy: none
+		sourceColumn: DATE_DAY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_NO
+		dataType: double
+		sourceProviderType: decimal(4, 0)
+		lineageTag: 1497a17d-bfee-4e88-b8c4-b331af7a1a43
+		summarizeBy: sum
+		sourceColumn: YEAR_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7ec1dba6-3d35-4a86-9f08-928982e79ca5
+		summarizeBy: none
+		sourceColumn: QUARTER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NO
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: e33f4944-55dc-4346-9a96-005b397e45b2
+		summarizeBy: sum
+		sourceColumn: MONTH_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NAME
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: ee2f1b34-2db6-4892-8bd3-d85db5a7fa4f
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+		sortByColumn: MONTH_NO
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 013cb2cf-22b4-4db6-9d7b-32ada403ea70
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+		sortByColumn: YEAR_MONTH_SORT
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_MONTH_SORT
+		dataType: double
+		sourceProviderType: decimal(8, 0)
+		lineageTag: 3202f7ee-ec46-493e-97fb-de4b495a2abb
+		summarizeBy: sum
+		sourceColumn: YEAR_MONTH_SORT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 9125d4ad-51b9-4e32-a617-a29b2fb34726
+		summarizeBy: none
+		sourceColumn: DAY_NAME
+		sortByColumn: DAY_OF_WEEK_NO
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY_OF_WEEK_NO
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 396eeb92-ccd6-4e2c-8c82-69afd4a1d817
+		summarizeBy: sum
+		sourceColumn: DAY_OF_WEEK_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IS_WEEKEND
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 4b19a7ff-4a24-4d2a-807a-08859f9d4b87
+		summarizeBy: none
+		sourceColumn: IS_WEEKEND
+
+		annotation SummarizationSetBy = Automatic
+
+	column HAS_SALES
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: d40857e0-6442-4fdb-88b3-df5b588ca218
+		summarizeBy: none
+		sourceColumn: HAS_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_DATE = m
+		mode: dual
+		source =
+				let
+				    Source = Snowflake.Databases("mbapzcz-kw08220.snowflakecomputing.com","BI_WH",[Implementation="2.0"]),
+				    RETAIL_DEV_Database = Source{[Name="RETAIL_DEV",Kind="Database"]}[Data],
+				    GOLD_Schema = RETAIL_DEV_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_DATE_Table = GOLD_Schema{[Name="DIM_DATE",Kind="Table"]}[Data]
+				in
+				    DIM_DATE_Table
+
+	annotation PBI_ResultType = Table
+

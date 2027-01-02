@@ -1,0 +1,74 @@
+table DIM_MARKET
+	lineageTag: 1943c71a-3123-4a12-bead-a429d84fab47
+
+	column MARKET_KEY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: febc9e1c-f785-4b96-b7ae-f2777c24fc33
+		summarizeBy: none
+		sourceColumn: MARKET_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REGION_NAME
+		dataType: string
+		sourceProviderType: nvarchar(75)
+		lineageTag: 60e48341-f111-4e40-b897-9292e471ddbb
+		summarizeBy: none
+		sourceColumn: REGION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column NATION_NAME
+		dataType: string
+		sourceProviderType: nvarchar(75)
+		lineageTag: e729aeff-8aa9-468e-8e87-f8706d8f4dd0
+		summarizeBy: none
+		sourceColumn: NATION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENT_NAME
+		dataType: string
+		sourceProviderType: nvarchar(30)
+		lineageTag: 011a2f13-0558-4fea-9839-3eb2a50f6cc7
+		summarizeBy: none
+		sourceColumn: SEGMENT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column NATION_KEY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 449dab85-ce92-4011-a212-0f2b3a1686a8
+		summarizeBy: sum
+		sourceColumn: NATION_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(10)
+		lineageTag: a9db1f79-9d2e-44ff-9c83-cca91027f14d
+		summarizeBy: none
+		sourceColumn: SOURCE_SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_MARKET = m
+		mode: dual
+		source =
+				let
+				    Source = Snowflake.Databases("mbapzcz-kw08220.snowflakecomputing.com","BI_WH",[Implementation="2.0"]),
+				    RETAIL_DEV_Database = Source{[Name="RETAIL_DEV",Kind="Database"]}[Data],
+				    GOLD_Schema = RETAIL_DEV_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_MARKET_Table = GOLD_Schema{[Name="DIM_MARKET",Kind="Table"]}[Data]
+				in
+				    DIM_MARKET_Table
+
+	annotation PBI_ResultType = Table
+

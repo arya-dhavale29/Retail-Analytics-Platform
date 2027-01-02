@@ -1,0 +1,63 @@
+table fact_delivery_daily
+	lineageTag: d5323e44-3aef-4582-a9ee-d37c8c91b3d6
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d9549f8a-8883-4843-9677-dac3dc3e3cc8
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column market_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c6e738f3-6054-4428-8fea-fb0595df28bc
+		summarizeBy: none
+		sourceColumn: market_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveries
+		dataType: int64
+		formatString: 0
+		lineageTag: bde4b912-d3ef-4e83-a28d-9ff4a1147b02
+		summarizeBy: sum
+		sourceColumn: deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_deliveries
+		dataType: int64
+		formatString: 0
+		lineageTag: 2984ea9e-8a1f-4478-b445-ff302cdfabf7
+		summarizeBy: sum
+		sourceColumn: late_deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_days_taken
+		dataType: int64
+		formatString: 0
+		lineageTag: f62341aa-d480-412e-b847-2e0b6ab5b23d
+		summarizeBy: sum
+		sourceColumn: total_days_taken
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_delivery_daily = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-4754cb7a-a17a.cloud.databricks.com", "/sql/1.0/warehouses/b1781f2830340593", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "workspace", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fact_delivery_daily", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,94 @@
+table AGG_SALES_DAILY
+	lineageTag: a5c80422-2fe2-4550-a0f2-faa2cc04edd4
+
+	column ORDER_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: dae4f03f-8651-45b6-ab7c-d8f20d6d506f
+		summarizeBy: none
+		sourceColumn: ORDER_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MARKET_KEY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: bfa786c3-fd16-4cf6-a316-95a9a6f84447
+		summarizeBy: none
+		sourceColumn: MARKET_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORDER_LINES
+		dataType: double
+		sourceProviderType: decimal(18, 0)
+		lineageTag: ddd7b6b9-833d-4d15-8302-e1ab573b1625
+		summarizeBy: sum
+		sourceColumn: ORDER_LINES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTITY
+		dataType: double
+		sourceProviderType: decimal(18, 0)
+		lineageTag: 201e0fd5-e71a-4ad7-b544-87f4ab155701
+		summarizeBy: sum
+		sourceColumn: QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GROSS_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(19, 4)
+		lineageTag: f7567700-7500-43b3-927b-2458d854555f
+		summarizeBy: sum
+		sourceColumn: GROSS_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(19, 4)
+		lineageTag: edfd8bfc-5d18-4ecc-82f1-eb8d5b08cce6
+		summarizeBy: sum
+		sourceColumn: NET_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COST_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(19, 4)
+		lineageTag: de0b72b3-c7ba-4a88-95f6-11a2216f3b4a
+		summarizeBy: sum
+		sourceColumn: COST_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_SALES_DAILY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("mbapzcz-kw08220.snowflakecomputing.com","BI_WH",[Implementation="2.0"]),
+				    RETAIL_DEV_Database = Source{[Name="RETAIL_DEV",Kind="Database"]}[Data],
+				    GOLD_Schema = RETAIL_DEV_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    AGG_SALES_DAILY_Table = GOLD_Schema{[Name="AGG_SALES_DAILY",Kind="Table"]}[Data]
+				in
+				    AGG_SALES_DAILY_Table
+
+	annotation PBI_ResultType = Table
+

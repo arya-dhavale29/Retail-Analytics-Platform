@@ -1,0 +1,36 @@
+table SECURITY_USER_REGION
+	lineageTag: a3617606-f2e9-443c-998d-50f0f6c30ece
+
+	column USER_EMAIL
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c092299f-106f-4d71-b728-e129da362902
+		summarizeBy: none
+		sourceColumn: USER_EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION_NAME
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e7474b02-a18d-4b7f-83b8-999d3209cc55
+		summarizeBy: none
+		sourceColumn: REGION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SECURITY_USER_REGION = m
+		mode: dual
+		source =
+				let
+				    Source = Snowflake.Databases("mbapzcz-kw08220.snowflakecomputing.com","BI_WH",[Implementation="2.0"]),
+				    RETAIL_DEV_Database = Source{[Name="RETAIL_DEV",Kind="Database"]}[Data],
+				    GOLD_Schema = RETAIL_DEV_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    SECURITY_USER_REGION_Table = GOLD_Schema{[Name="SECURITY_USER_REGION",Kind="Table"]}[Data]
+				in
+				    SECURITY_USER_REGION_Table
+
+	annotation PBI_ResultType = Table
+
