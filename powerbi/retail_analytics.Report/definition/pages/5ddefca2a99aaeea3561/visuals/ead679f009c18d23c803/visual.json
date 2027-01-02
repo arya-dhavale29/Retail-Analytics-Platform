@@ -90,7 +90,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue vs Avg % by NATION_NAME'"
+                  "Value": "'Difference from the average late rate'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

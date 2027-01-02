@@ -2,7 +2,7 @@
 
 Power BI composite model over Snowflake (sales) and Databricks (delivery), with advanced DAX, row-level security and CI/CD.
 
-**Current step: 15** (three Step 13 tests to confirm)
+**Current step: 16** (three Step 13 tests to confirm)
 
 Machines: Mac or Windows for Steps 1 to 7, Windows for Power BI Desktop from Step 8.
 
@@ -31,7 +31,7 @@ Machines: Mac or Windows for Steps 1 to 7, Windows for Power BI Desktop from Ste
 - [x] Step 14: Report pages
 
 ## Phase 6: CI/CD
-- [ ] Step 15: Automated quality checks with GitHub Actions
+- [x] Step 15: Automated quality checks with GitHub Actions
 - [ ] Step 16: Automated releases (publishing to Power BI online needs a work or school account)
 
 ## Phase 7: Publish
@@ -93,8 +93,9 @@ Machines: Mac or Windows for Steps 1 to 7, Windows for Power BI Desktop from Ste
 | 13 | | Unknown user sees nothing | |
 | 14 | 2027-01-02 | Theme applied, Overview and Delivery pages built | On GitHub, pass |
 | 15 | 2027-01-02 | Checks tested on a copy of the project | 8 of 8 pass, and each one tested caught a deliberate mistake |
-| 15 | | Checks run on GitHub (expected green tick) | |
-| 15 | | Pull request with a mistake (expected red cross) | |
+| 15 | 2027-01-02 | Checks run on GitHub (expected green tick) | Passed in 19s |
+| 15 | 2027-01-02 | Pull request with a mistake (expected red cross) | Failed as intended, pass |
+| 16 | | Version 1.0 published by the release workflow | |
 
 ## Problems and fixes
 | Step | Problem | Fix |
@@ -104,3 +105,4 @@ Machines: Mac or Windows for Steps 1 to 7, Windows for Power BI Desktop from Ste
 | 9 | Project was saved as .pbix, which GitHub cannot compare | Saved as .pbip and removed the .pbix |
 | 10 | `MARKET_KEY` was mapped as a sales total in the summary table | Cleared the row before applying, then checked the total |
 | 11 | Blank country appeared with rank 26 | Only rank countries that have revenue |
+| 15 | Checks did not run: folder was named `github` | Renamed it to `.github` |

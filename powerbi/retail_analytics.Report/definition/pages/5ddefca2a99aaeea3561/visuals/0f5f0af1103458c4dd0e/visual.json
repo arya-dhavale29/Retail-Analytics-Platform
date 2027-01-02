@@ -72,7 +72,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by YEAR'"
+                  "Value": "'Late % by month'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

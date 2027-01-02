@@ -93,6 +93,13 @@
                   "Value": "'Revenue vs Avg % by NATION_NAME'"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }

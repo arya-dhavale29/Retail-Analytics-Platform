@@ -19,7 +19,7 @@ flowchart LR
     E --> F[Reports]
 ```
 
-The data pipelines, Power BI model, DAX measures, security role and report pages are built. Automated releases are in progress.
+The data pipelines, Power BI model, DAX measures, security role, report pages, automated checks and releases are built.
 
 ## Databricks pipeline
 
@@ -108,6 +108,12 @@ GitHub Actions runs `ci/validate_project.py` on every push and pull request. It 
 - the row-level security rule is missing
 
 The checks read the project files. They do not connect to Snowflake or Databricks, or confirm the numbers, which are checked in the SQL scripts and notebooks.
+
+## Releases
+
+The `Release` workflow runs the same checks, packages the project into a zip file and publishes it on the Releases page. If a check fails, nothing is published.
+
+Publishing to the Power BI service is not automated here, because it needs a work or school account.
 
 ## How to run
 
