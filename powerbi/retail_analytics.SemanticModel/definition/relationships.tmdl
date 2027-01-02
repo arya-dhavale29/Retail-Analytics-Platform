@@ -1,12 +1,15 @@
 relationship f64e8c5e-3dcd-d628-54b2-17ee2778c662
+	relyOnReferentialIntegrity
 	fromColumn: FACT_SALES.MARKET_KEY
 	toColumn: DIM_MARKET.MARKET_KEY
 
 relationship 94117287-5800-29c0-3200-05b10a0e72e0
+	relyOnReferentialIntegrity
 	fromColumn: FACT_SALES.ORDER_DATE
 	toColumn: DIM_DATE.DATE_DAY
 
 relationship 439f5b26-cc4a-4e00-d784-0f9ea9146cb5
+	relyOnReferentialIntegrity
 	fromColumn: FACT_SALES.PRODUCT_KEY
 	toColumn: DIM_PRODUCT.PRODUCT_KEY
 

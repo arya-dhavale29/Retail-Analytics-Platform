@@ -4,10 +4,10 @@
   "position": {
     "x": 80,
     "y": 73.333333333333343,
-    "z": 4,
+    "z": 2000,
     "height": 443.33333333333337,
     "width": 410,
-    "tabOrder": 4
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -72,61 +72,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c42d99922749687987a8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DIM_MARKET"
-              }
-            },
-            "Property": "REGION_NAME"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d2b53c76b0100500d102",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "FACT_SALES"
-                  }
-                },
-                "Property": "NET_AMOUNT"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6125a9f080728a514b24",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_delivery_daily"
-                  }
-                },
-                "Property": "deliveries"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

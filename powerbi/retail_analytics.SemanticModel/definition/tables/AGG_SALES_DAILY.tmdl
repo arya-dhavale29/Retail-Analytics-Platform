@@ -1,13 +1,17 @@
 table AGG_SALES_DAILY
+	isHidden
 	lineageTag: a5c80422-2fe2-4550-a0f2-faa2cc04edd4
 
 	column ORDER_DATE
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		sourceProviderType: date
 		lineageTag: dae4f03f-8651-45b6-ab7c-d8f20d6d506f
 		summarizeBy: none
 		sourceColumn: ORDER_DATE
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -15,21 +19,33 @@ table AGG_SALES_DAILY
 
 	column MARKET_KEY
 		dataType: double
+		isHidden
 		sourceProviderType: decimal(38, 0)
 		lineageTag: bfa786c3-fd16-4cf6-a316-95a9a6f84447
 		summarizeBy: none
 		sourceColumn: MARKET_KEY
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column ORDER_LINES
-		dataType: double
+		dataType: int64
+		isHidden
 		sourceProviderType: decimal(18, 0)
 		lineageTag: ddd7b6b9-833d-4d15-8302-e1ab573b1625
 		summarizeBy: sum
 		sourceColumn: ORDER_LINES
+
+		alternateOf
+			summarization: count
+			baseTable: FACT_SALES
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -37,10 +53,17 @@ table AGG_SALES_DAILY
 
 	column QUANTITY
 		dataType: double
+		isHidden
 		sourceProviderType: decimal(18, 0)
 		lineageTag: 201e0fd5-e71a-4ad7-b544-87f4ab155701
 		summarizeBy: sum
 		sourceColumn: QUANTITY
+
+		alternateOf
+			summarization: sum
+			baseColumn: FACT_SALES.QUANTITY
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -48,10 +71,17 @@ table AGG_SALES_DAILY
 
 	column GROSS_AMOUNT
 		dataType: double
+		isHidden
 		sourceProviderType: decimal(19, 4)
 		lineageTag: f7567700-7500-43b3-927b-2458d854555f
 		summarizeBy: sum
 		sourceColumn: GROSS_AMOUNT
+
+		alternateOf
+			summarization: sum
+			baseColumn: FACT_SALES.GROSS_AMOUNT
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,10 +89,17 @@ table AGG_SALES_DAILY
 
 	column NET_AMOUNT
 		dataType: double
+		isHidden
 		sourceProviderType: decimal(19, 4)
 		lineageTag: edfd8bfc-5d18-4ecc-82f1-eb8d5b08cce6
 		summarizeBy: sum
 		sourceColumn: NET_AMOUNT
+
+		alternateOf
+			summarization: sum
+			baseColumn: FACT_SALES.NET_AMOUNT
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -70,10 +107,17 @@ table AGG_SALES_DAILY
 
 	column COST_AMOUNT
 		dataType: double
+		isHidden
 		sourceProviderType: decimal(19, 4)
 		lineageTag: de0b72b3-c7ba-4a88-95f6-11a2216f3b4a
 		summarizeBy: sum
 		sourceColumn: COST_AMOUNT
+
+		alternateOf
+			summarization: sum
+			baseColumn: FACT_SALES.COST_AMOUNT
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -89,6 +133,8 @@ table AGG_SALES_DAILY
 				    AGG_SALES_DAILY_Table = GOLD_Schema{[Name="AGG_SALES_DAILY",Kind="Table"]}[Data]
 				in
 				    AGG_SALES_DAILY_Table
+
+	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
 

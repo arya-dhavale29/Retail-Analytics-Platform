@@ -4,10 +4,10 @@
   "position": {
     "x": 10,
     "y": 870,
-    "z": 3,
+    "z": 1000,
     "height": 210,
     "width": 280,
-    "tabOrder": 3
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -39,28 +39,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "30d6d61411149d8b9eb8",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "FACT_SALES"
-                  }
-                },
-                "Property": "NET_AMOUNT"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

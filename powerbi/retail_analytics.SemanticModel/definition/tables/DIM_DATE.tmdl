@@ -16,13 +16,15 @@ table DIM_DATE
 		annotation UnderlyingDateTimeDataType = Date
 
 	column YEAR_NO
-		dataType: double
+		dataType: int64
 		sourceProviderType: decimal(4, 0)
 		lineageTag: 1497a17d-bfee-4e88-b8c4-b331af7a1a43
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: YEAR_NO
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
