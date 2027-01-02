@@ -1,0 +1,7 @@
+role 'Regional Access'
+	modelPermission: read
+
+	tablePermission SECURITY_USER_REGION = [USER_EMAIL] = USERPRINCIPALNAME ()
+
+	annotation PBI_Id = 08891ed57bfc4e3782135a29994f1abc
+

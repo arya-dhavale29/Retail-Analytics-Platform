@@ -1,23 +1,30 @@
 table SECURITY_USER_REGION
+	isHidden
 	lineageTag: a3617606-f2e9-443c-998d-50f0f6c30ece
 
 	column USER_EMAIL
 		dataType: string
+		isHidden
 		isNullable: false
 		sourceProviderType: nvarchar(16777216)
 		lineageTag: c092299f-106f-4d71-b728-e129da362902
 		summarizeBy: none
 		sourceColumn: USER_EMAIL
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column REGION_NAME
 		dataType: string
+		isHidden
 		isNullable: false
 		sourceProviderType: nvarchar(16777216)
 		lineageTag: e7474b02-a18d-4b7f-83b8-999d3209cc55
 		summarizeBy: none
 		sourceColumn: REGION_NAME
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -31,6 +38,8 @@ table SECURITY_USER_REGION
 				    SECURITY_USER_REGION_Table = GOLD_Schema{[Name="SECURITY_USER_REGION",Kind="Table"]}[Data]
 				in
 				    SECURITY_USER_REGION_Table
+
+	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
 

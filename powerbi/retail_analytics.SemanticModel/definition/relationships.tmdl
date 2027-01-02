@@ -29,3 +29,8 @@ relationship e2a4ed02-1882-331c-95a6-85042c657a6d
 	fromColumn: fact_delivery_daily.market_key
 	toColumn: DIM_MARKET.MARKET_KEY
 
+relationship 1838444a-fc9a-2e5e-771b-ce268c28e4c7
+	toCardinality: many
+	fromColumn: DIM_MARKET.REGION_NAME
+	toColumn: SECURITY_USER_REGION.REGION_NAME
+
